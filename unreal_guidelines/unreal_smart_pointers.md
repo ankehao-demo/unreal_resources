@@ -338,7 +338,7 @@ public:
 
 ---
 
-## References
+## UObject-Specific Pointer Types
 
 ### **TWeakObjectPtr<T> (For UObjects)**
 
