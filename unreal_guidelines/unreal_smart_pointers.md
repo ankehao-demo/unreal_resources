@@ -216,6 +216,24 @@ TUniquePtr<FMyClass> Ptr = MakeUnique<FMyClass>(Arg1, Arg2);
 - UObject-derived classes use Unreal's garbage collection system
 - Use raw pointers with `UPROPERTY()` macro for UObjects
 - Smart pointers are for **non-UObject C++ classes only**
+- In UE5, prefer `TObjectPtr<T>` for UPROPERTY UObject members
+
+❌ **WRONG:**
+```cpp
+TSharedPtr<UMyObject> Obj;  // COMPILE ERROR: UObject with TSharedPtr
+TUniquePtr<AMyActor> Actor;  // WRONG: AActor is UObject-derived
+```
+
+✅ **CORRECT:**
+```cpp
+UPROPERTY()
+TObjectPtr<UMyObject> Obj;  // UE5: TObjectPtr for UPROPERTY
+
+UPROPERTY()
+UMyObject* Obj;  // UE4/5: Raw pointer with UPROPERTY
+
+TSharedPtr<FMyPlainClass> Ptr;  // Non-UObject: Smart pointer OK
+```
 
 ### **Thread Safety**
 - Reference counting operations are atomic and thread-safe
@@ -322,5 +340,38 @@ public:
 
 ## References
 
-- [Unreal Engine Documentation: Smart Pointers](https://docs.unrealengine.com/en-US/ProgrammingAndScripting/ProgrammingWithCPP/SmartPointerLibrary/)
+### **TWeakObjectPtr<T> (For UObjects)**
+
+Unreal provides `TWeakObjectPtr<T>` for non-owning references to UObjects (not the same as `TWeakPtr`):
+
+```cpp
+TWeakObjectPtr<AActor> WeakActor;
+
+void CacheTarget(AActor* Actor)
+{
+    WeakActor = Actor;  // Non-owning reference
+}
+
+void UseTarget()
+{
+    if (WeakActor.IsValid())
+    {
+        WeakActor->DoSomething();  // Safe: validity checked
+    }
+}
+```
+
+| Smart Pointer | For UObjects? | For Non-UObjects? |
+|--------------|---------------|-------------------|
+| `TSharedPtr<T>` | No | Yes |
+| `TWeakPtr<T>` | No | Yes |
+| `TUniquePtr<T>` | No | Yes |
+| `TObjectPtr<T>` | Yes (UPROPERTY) | No |
+| `TWeakObjectPtr<T>` | Yes (non-owning) | No |
+
+---
+
+## References
+
+- [Unreal Engine Documentation: Smart Pointers](https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-pointers-in-unreal-engine)
 - [Unreal Engine Source: SharedPointer.h](https://github.com/EpicGames/UnrealEngine)

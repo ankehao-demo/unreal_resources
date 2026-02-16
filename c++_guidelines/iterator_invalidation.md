@@ -270,3 +270,40 @@ for (auto it = container.begin(); it != container.end(); ) {
 3. You're correctly updating iterators after modifications
 
 When in doubt, **separate reading from writing**.
+
+## Unreal Engine Iterator Utilities
+
+### TArray::RemoveAll (Preferred for UE)
+```cpp
+// UE-idiomatic removal: returns number of elements removed
+int32 Removed = MyArray.RemoveAll([](const FMyStruct& Item)
+{
+    return Item.bShouldRemove;
+});
+```
+
+### TArray::FilterByPredicate
+```cpp
+// Create filtered copy without modifying original
+TArray<FMyStruct> Filtered = MyArray.FilterByPredicate([](const FMyStruct& Item)
+{
+    return Item.bIsValid;
+});
+```
+
+### TMap Safe Iteration with RemoveCurrent
+```cpp
+// Safe removal during TMap iteration
+for (auto It = MyMap.CreateIterator(); It; ++It)
+{
+    if (It->Value.bExpired)
+    {
+        It.RemoveCurrent();  // Safe: iterator handles invalidation
+    }
+}
+```
+
+## Cross-References
+
+- For move semantics safety: See `move_semantics.md`
+- For overflow prevention: See `overflows.md`
