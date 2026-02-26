@@ -323,6 +323,36 @@ void TestOverflowProtection()
 
 ---
 
+## 7. Unreal Engine FMath Safety Functions
+
+```cpp
+// Clamping
+int32 Safe = FMath::Clamp(Value, MinValue, MaxValue);
+
+// Absolute value (safe for signed types)
+int32 AbsVal = FMath::Abs(Value);
+// WARNING: FMath::Abs(MIN_int32) is undefined behavior
+// Check: if (Value == MIN_int32) { /* handle specially */ }
+
+// Safe division
+float Result = (Divisor != 0.0f) ? Dividend / Divisor : 0.0f;
+
+// Power of 2 alignment (common in rendering/memory)
+uint32 Aligned = Align(Size, Alignment);  // Alignment must be power of 2
+
+// TNumericLimits for type-safe bounds
+int32 MaxVal = TNumericLimits<int32>::Max();  // Preferred over MAX_int32 in templates
+int32 MinVal = TNumericLimits<int32>::Min();
+```
+
+---
+
 ## Remember
 
 **When in doubt, prefer safety over performance.** Modern compilers optimize safe code effectively, and the cost of a bounds check is negligible compared to the security risk of an overflow vulnerability.
+
+## Cross-References
+
+- For iterator safety: See `iterator_invalidation.md`
+- For move semantics safety: See `move_semantics.md`
+- For smart pointer safety: See `unreal_smart_pointers.md`

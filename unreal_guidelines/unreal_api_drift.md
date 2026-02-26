@@ -296,6 +296,8 @@ Before suggesting Nanite/Lumen-specific code, verify the project uses these feat
 | `ApexDestruction` | `ChaosDestruction` | Destruction system changed |
 | `UMG` | `UMG` | Same, but some widgets changed |
 | `AIModule` | `AIModule` | Mostly same |
+| `HeadMountedDisplay` | `HeadMountedDisplay` | XR APIs restructured in UE5 |
+| `ProceduralMeshComponent` | `GeometryScript` (UE5.1+) | For runtime mesh operations |
 
 ### ⚠️ Include Path Changes
 
@@ -445,6 +447,9 @@ When uncertain about version-specific features:
 5. **Search the project** for existing patterns
 6. **Ask the user** when uncertain about versions or features
 7. **Let the compiler guide you** - compilation errors reveal API drift
+8. **Use `MoveTemp()` instead of `std::move()`** in UE codebases for consistency
+9. **Use Enhanced Input** for new UE5.1+ projects (verify first)
+10. **Check `ue5_version_features.md`** for version-specific API availability
 
 ---
 
@@ -457,6 +462,16 @@ When uncertain about version-specific features:
 | Assuming Enhanced Input | May use legacy input | Verify first |
 | Using UE5.3 features in UE5.0 | Version mismatch | Check version |
 | Assuming Nanite/Lumen | May be disabled | Verify project settings |
+
+---
+
+## Cross-References
+
+- For version-specific features (5.0-5.4): See `ue5_version_features.md`
+- For macro usage and specifiers: See `unreal_engine_macro_reference.md`
+- For smart pointer types: See `unreal_smart_pointers.md`
+- For Blueprint integration: See `blueprint_integration.md`
+- For networking patterns: See `networking_patterns.md`
 
 ---
 
