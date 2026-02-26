@@ -772,8 +772,12 @@ AActor* UInteractionComponent::GetLookAtInteractable() const
 
 AActor* UInteractionComponent::PerformInteractionTrace() const
 {
-    APlayerController* PC = Cast<APlayerController>(
-        Cast<APawn>(GetOwner())->GetController());
+    APawn* OwnerPawn = Cast<APawn>(GetOwner());
+    if (!OwnerPawn)
+    {
+        return nullptr;
+    }
+    APlayerController* PC = Cast<APlayerController>(OwnerPawn->GetController());
     if (!PC)
     {
         return nullptr;
